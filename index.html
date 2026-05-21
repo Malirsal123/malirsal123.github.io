@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia 💛</title>
+
+<!-- FUENTES -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#fffdf5,#ffe082);
+    overflow-x:hidden;
+    color:#333;
+}
+
+/* PANTALLA INICIAL */
+
+.intro{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.intro h1{
+    font-family:'Great Vibes',cursive;
+    font-size:90px;
+    color:#d4a017;
+    margin-bottom:20px;
+    animation:fade 2s;
+}
+
+.intro p{
+    font-size:22px;
+    margin-bottom:30px;
+    animation:fade 3s;
+}
+
+.start-btn{
+    padding:18px 40px;
+    border:none;
+    border-radius:50px;
+    background:#ffd54f;
+    color:#333;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.start-btn:hover{
+    transform:scale(1.08);
+    background:#ffca28;
+}
+
+/* CONTENIDO */
+
+.main{
+    display:none;
+    padding:50px 20px;
+}
+
+.card{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.15);
+    position:relative;
+    overflow:hidden;
+}
+
+.title{
+    text-align:center;
+    font-family:'Great Vibes',cursive;
+    font-size:70px;
+    color:#d4a017;
+    margin-bottom:30px;
+}
+
+/* CARTA */
+
+.message{
+    font-size:20px;
+    line-height:2;
+    text-align:justify;
+    min-height:200px;
+    margin-bottom:40px;
+}
+
+/* GALERÍA */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.gallery img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:0.4s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.gallery img:hover{
+    transform:scale(1.05) rotate(1deg);
+}
+
+/* BOTÓN */
+
+.love-btn{
+    display:block;
+    margin:50px auto 0;
+    padding:18px 40px;
+    border:none;
+    border-radius:50px;
+    background:#ffd54f;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.love-btn:hover{
+    transform:scale(1.08);
+    background:#ffca28;
+}
+
+.hidden-message{
+    text-align:center;
+    margin-top:30px;
+    font-size:30px;
+    color:#d4a017;
+    font-family:'Great Vibes',cursive;
+    display:none;
+}
+
+/* CORAZONES */
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:red;
+    font-size:25px;
+    animation:float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- MÚSICA -->
+<audio id="music" loop>
+    <source src="SunKissed Lola - Pasilyo (Sub. Español + Lyrics) [czNgOmSrcyA].mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+    <h1>Para Ti 💛</h1>
+
+    <p>
+        Antes de comenzar...<br>
+        quiero que recuerdes cuánto te amo ✨
+    </p>
+
+    <button class="start-btn" onclick="startStory()">
+        Comenzar Nuestra Historia 🌻
+    </button>
+</section>
+
+<!-- CONTENIDO -->
+<section class="main" id="main">
+    <div class="card">
+
+        <h2 class="title">Nuestra Historia ✨</h2>
+
+        <div class="message" id="typedText"></div>
+
+        <!-- FOTOS -->
+        <div class="gallery">
+            <img src="WhatsApp Image 2026-05-21 at 12.28.45 AM (2.jpeg" alt="">
+            <img src="WhatsApp Image 2026-05-21 at 12.28.45 AM (3.jpeg" alt="">
+            <img src="WhatsApp Image 2026-05-21 at 12.28.45 AM.jpeg" alt="">
+        </div>
+
+        <!-- BOTÓN -->
+        <button class="love-btn" onclick="showLove()">
+            Te Amo 💛
+        </button>
+
+        <div class="hidden-message" id="loveMessage">
+            Y si volviera a nacer...<br>
+            volvería a elegirte a ti, gracias por llegar a mi vida 
+            y lo nuestro sera para siempre💛
+        </div>
+
+    </div>
+</section>
+
+<script>
+
+/* INICIAR HISTORIA */
+
+function startStory(){
+
+    // Ocultar intro
+    document.getElementById("intro").style.display = "none";
+
+    // Mostrar contenido
+    document.getElementById("main").style.display = "block";
+
+    // Música
+    const music = document.getElementById("music");
+
+    music.volume = 0.3;
+
+    music.play().catch(error => {
+        console.log("Error reproduciendo audio:", error);
+    });
+
+    // Iniciar texto
+    typeText();
+}
+
+/* TEXTO ANIMADO */
+
+const text = `
+Desde que te vi, mi mundo cambió,
+todo en mi vida de repente brilló.
+
+Tus ojos me hicieron perderme sin miedo,
+como si en ellos encontrara mi cielo.
+
+Tus labios lograron hechizar mi alma,
+y tu voz tiene el poder de darme calma.
+
+Tus abrazos me llenan de calidez,
+como un refugio donde todo está bien.
+
+Tu sonrisa le da vida a mis días,
+y tus besos me llevan a otra galaxia.
+
+Porque cuando estoy contigo, amor mío,
+siento que puedo tocar hasta el infinito 💛
+`;
+
+let index = 0;
+
+function typeText(){
+
+    if(index < text.length){
+
+        document.getElementById("typedText").innerHTML += text.charAt(index);
+
+        index++;
+
+        setTimeout(typeText, 40);
+    }
+}
+
+/* BOTÓN TE AMO */
+
+function showLove(){
+
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+/* CORAZONES FLOTANDO */
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    // Puedes cambiar 💛 por 🌻 ❤️ ✨
+    heart.innerHTML = "💛";
+
+    // Posición aleatoria
+    heart.style.left = Math.random() * 100 + "vw";
+
+    // Tamaño aleatorio
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+    // Velocidad aleatoria
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+    document.body.appendChild(heart);
+
+    // Eliminar después de animación
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 7000);
+}
+
+/* CREAR CORAZONES CADA 300ms */
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
